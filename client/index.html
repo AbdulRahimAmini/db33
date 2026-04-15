@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orphan System</title>
+<style>
+body{font-family:Arial;margin:0;display:flex}
+.sidebar{width:220px;background:#111;color:#fff;height:100vh;padding:20px}
+.sidebar h2{color:#ffcc00}
+.sidebar a{display:block;color:#fff;margin:10px 0;text-decoration:none}
+.main{flex:1;padding:20px}
+.card{background:#f5f5f5;padding:15px;margin:10px;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+<h2>OrphanSys</h2>
+<a href="#" onclick="loadStudents()">Students</a>
+</div>
+
+<div class="main">
+<h1>Dashboard</h1>
+
+<div class="card">
+<input id="name" placeholder="Name">
+<input id="age" placeholder="Age">
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+</select>
+<button onclick="addStudent()">Add</button>
+</div>
+
+<div class="card">
+<table>
+<thead>
+<tr><th>Name</th><th>Age</th><th>Gender</th></tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+</div>
+
+</div>
+
+<script>
+const API="/api/students";
+
+async function loadStudents(){
+  const r=await fetch(API);
+  const d=await r.json();
+  list.innerHTML=d.map(x=>`<tr>
+<td>${x.name}</td>
+<td>${x.age}</td>
+<td>${x.gender}</td>
+</tr>`).join("");
+}
+
+async function addStudent(){
+  await fetch(API,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({
+      name:name.value,
+      age:age.value,
+      gender:gender.value
+    })
+  });
+  loadStudents();
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>
